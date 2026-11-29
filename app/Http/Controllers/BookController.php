@@ -26,7 +26,9 @@ class BookController extends Controller
     {
         $validated = $request->validate([
             'book_code' => 'required|unique:books|max:255',
-            'title' => 'required|max:255'
+            'title' => 'required|max:255',
+            'price' => 'required|integer|min:0',
+            'stock' => 'required|integer|min:0'
         ]);
 
         $newName ='';
@@ -51,6 +53,11 @@ class BookController extends Controller
 
     public function update(Request $request,$slug)
     {
+
+        $request->validate([
+            'price' => 'required|integer|min:0',
+            'stock' => 'required|integer|min:0',
+        ]);
 
         if($request->file('image')) {
             $extension = $request->file('image')->getClientOriginalExtension();
@@ -94,12 +101,6 @@ class BookController extends Controller
         $book = Book::withTrashed()->where('slug', $slug)->first();
         $book->restore();
         return redirect('books')->with('status', 'Book Restored Succesfully');
-    }
-
-    public function orderbook()
-    {
-        $orderbooks = Book::all();
-        return view('order-book', ['orderbooks' => $orderbooks]);
     }
 
 

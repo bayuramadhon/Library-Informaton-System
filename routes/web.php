@@ -10,7 +10,7 @@ use App\Http\Controllers\RentLogController;
 use App\Http\Controllers\BookRentController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\ReceiptController;
+use App\Http\Controllers\PosController;
 use SebastianBergmann\CodeCoverage\Report\Html\Dashboard;
 
 /*
@@ -51,7 +51,7 @@ Route::middleware('only_admin')->group(function () {
     Route::get('book-destroy/{slug}', [BookController::class,'destroy']);
     Route::get('book-deleted', [BookController::class, 'deletedBook']);
     Route::get('book-restore/{slug}',[BookController::class,'restore']);
-    Route::get('order-books', [BookController::class, 'orderbook']);
+    Route::redirect('order-books', '/pos');
 
     Route::get('categories', [CategoryController::class, 'index']);
     Route::get('category-add', [CategoryController::class, 'add']);
@@ -80,13 +80,11 @@ Route::middleware('only_admin')->group(function () {
     Route::get('book-return',[BookRentController::class, 'returnBook']);
     Route::post('book-return',[BookRentController::class, 'saveReturnBook']);
 
-    Route::get('/receipt', function () {
-        return view('receipt');
+    Route::get('pos', [PosController::class, 'index'])->name('pos.index');
+    Route::post('pos', [PosController::class, 'store'])->name('pos.store');
+    Route::get('pos/history', [PosController::class, 'history'])->name('pos.history');
+    Route::get('pos/{sale}/receipt', [PosController::class, 'receipt'])->name('pos.receipt');
     });
 
-
-
     });
 
-
-});

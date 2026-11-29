@@ -37,9 +37,10 @@
                         <a href="/users" class=" {{Request::is('users') ? 'active' : ' '}}">Users</a>
                         <a href="/rent-logs" class=" {{Request::is('rent-logs') ? 'active' : ' '}}">Rent Log</a>
                         <a href="/">Book list</a>
-                        <a href="/order-books">Order book</a>
+                        <a href="/pos" class=" {{Request::is('pos') ? 'active' : ' '}}">POS Kasir</a>
+                        <a href="/pos/history" class=" {{Request::is('pos/history') ? 'active' : ' '}}">Riwayat Penjualan</a>
                         <a href="/book-rent">Book Rent</a>
-                        <a href="book-return">book-return</a>
+                        <a href="/book-return" class=" {{Request::is('book-return') ? 'active' : ' '}}">Book Return</a>
                         <a href="/logout">Logout</a>
                         @else
                         <a href="/profile" class=" {{Request::is('books') ? 'active' : ' '}}">Profile</a>

@@ -30,7 +30,6 @@ class User extends Authenticatable
 
     /**
      * The attributes that should be hidden for serialization.
-     * password admin = Qwerty1234
      * @var array<int, string>
      */
     protected $hidden = [

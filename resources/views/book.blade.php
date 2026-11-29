@@ -25,6 +25,9 @@
                 <th>No.</th>
                 <th>Code</th>
                 <th>Title</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
                 <th>Status</th>
                 <th>Action</th>
             </tr>
@@ -40,6 +43,8 @@
                         {{ $category->name}} <br>
                     @endforeach
                 </td>
+                <td>Rp {{ number_format($item->price, 0, ',', '.') }}</td>
+                <td>{{$item->stock}}</td>
                 <td>{{$item->status}}</td>
                 <td>
                     <a href="/book-edit/{{$item->slug}}">Edit</a>

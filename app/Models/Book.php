@@ -16,7 +16,7 @@ class Book extends Model
     use SoftDeletes;
 
     protected $fillable =[
-        'book_code', 'title', 'cover', 'slug'
+        'book_code', 'title', 'cover', 'slug', 'price', 'stock'
     ];
 
     public function sluggable(): array

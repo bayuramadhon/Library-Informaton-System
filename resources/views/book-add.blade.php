@@ -35,6 +35,19 @@
         </div>
 
         <div class="mb-3">
+            <label for="price" class="form-label">Price (Rp)</label>
+            <input type="number" name="price" id="price" class="form-control" placeholder="Book's price"
+                min="0" value="{{ old('price') }}">
+        </div>
+
+        <div class="mb-3">
+            <label for="stock" class="form-label">Stock</label>
+            <input type="number" name="stock" id="stock" class="form-control" placeholder="Stock"
+                min="0" value="{{ old('stock', 1) }}">
+        </div>
+
+
+        <div class="mb-3">
             <label for="image" class="form-label">Image</label>
             <input type="file" name="image" class="form-control">
         </div>
